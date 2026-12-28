@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wild Rails Values</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #10131c;
+      color: white;
+    }
+    header {
+      background: #191f2e;
+      padding: 22px;
+      text-align: center;
+    }
+    h1 { color: #65d6a5; }
+    .container {
+      padding: 20px;
+      max-width: 900px;
+      margin: auto;
+    }
+    input {
+      width: 100%;
+      padding: 14px;
+      box-sizing: border-box;
+      border-radius: 8px;
+      border: none;
+      margin: 15px 0;
+    }
+    .unit {
+      background: #20293a;
+      padding: 16px;
+      margin: 10px 0;
+      border-radius: 10px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .value { color: #65d6a5; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Wild Rails Values</h1>
+    <p>Trading Values • Valores de intercambio</p>
+  </header>
+
+  <main class="container">
+    <h2>Unit Values</h2>
+    <input id="search" placeholder="Search units..." oninput="searchUnits()">
+    <div id="units"></div>
+  </main>
+
+  <script>
+    const units = [
+      {name: "Horse", value: 1},
+      {name: "Nik Tesla", value: 100},
+      {name: "Electrocutioner", value: 500},
+      {name: "Golden Werebunny", value: 250}
+    ];
+
+    function showUnits(list) {
+      document.getElementById("units").innerHTML =
+        list.map(unit => `
+          <div class="unit">
+            <strong>${unit.name}</strong>
+            <strong class="value">${unit.value}</strong>
+          </div>
+        `).join("");
+    }
+
+    function searchUnits() {
+      const query = document.getElementById("search").value.toLowerCase();
+      showUnits(units.filter(unit => unit.name.toLowerCase().includes(query)));
+    }
+
+    showUnits(units);
+  </script>
+</body>
+</html>
